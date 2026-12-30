@@ -272,7 +272,7 @@ services:
       - caddy_config:/config    # Caddy 自动生成 config snapshot
       - ./h5-dist:/srv/h5:ro    # H5 静态文件; deploy.yml 在 build job 里 scp 进来
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80"]
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "--resolve", "xgzh.top:443:127.0.0.1", "-o", "/dev/null", "https://xgzh.top/"]
       interval: 30s
       timeout: 5s
       retries: 5
